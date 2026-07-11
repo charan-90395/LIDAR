@@ -121,17 +121,36 @@ class OdometryPipeline:
 
     @staticmethod
     def save_poses_tum_format(filename, poses, timestamps):
-        def _to_tum_format(poses, timestamps):
-            tum_data = np.zeros((len(poses), 8))
-            with contextlib.suppress(ValueError):
-                for idx in range(len(poses)):
-                    tx, ty, tz = poses[idx, :3, -1].flatten()
-                    qw, qx, qy, qz = Quaternion(matrix=poses[idx], atol=0.01).elements
-                    tum_data[idx] = np.r_[float(timestamps[idx]), tx, ty, tz, qx, qy, qz, qw]
-                tum_data.flatten()
-                return tum_data.astype(np.float64)
+        # Convert timestamps from (N,1) to (N,)
+        timestamps = np.asarray(timestamps).reshape(-1)
 
-        np.savetxt(fname=f"{filename}_tum.txt", X=_to_tum_format(poses, timestamps), fmt="%.4f")
+        def _to_tum_format(poses, timestamps):
+            tum_data = np.zeros((len(poses), 8), dtype=np.float64)
+
+            for idx in range(len(poses)):
+                tx, ty, tz = poses[idx, :3, -1].flatten()
+                qw, qx, qy, qz = Quaternion(
+                    matrix=poses[idx], atol=0.01
+                ).elements
+
+                tum_data[idx] = [
+                    float(timestamps[idx]),
+                    float(tx),
+                    float(ty),
+                    float(tz),
+                    float(qx),
+                    float(qy),
+                    float(qz),
+                    float(qw),
+                ]
+
+            return tum_data
+
+        np.savetxt(
+            fname=f"{filename}_tum.txt",
+            X=_to_tum_format(poses, timestamps),
+            fmt="%.4f",
+        )
 
     def _calibrate_poses(self, poses):
         return (
@@ -150,7 +169,9 @@ class OdometryPipeline:
     def _save_poses(self, filename: str, poses, timestamps):
         np.save(filename, poses)
         self.save_poses_kitti_format(filename, poses)
-        self.save_poses_tum_format(filename, poses, timestamps)
+
+    # Temporarily disable TUM export
+    # self.save_poses_tum_format(filename, poses, timestamps)
 
     def _write_result_poses(self):
         self._save_poses(

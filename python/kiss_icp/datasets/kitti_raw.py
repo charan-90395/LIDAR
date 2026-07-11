@@ -28,16 +28,11 @@ from pathlib import Path
 import numpy as np
 
 __raw_to_odometry_mapping__ = {
-    "00": "2011_10_03/2011_10_03_drive_0027_sync/",
-    "01": "2011_10_03/2011_10_03_drive_0042_sync/",
-    "02": "2011_10_03/2011_10_03_drive_0034_sync/",
-    "04": "2011_09_30/2011_09_30_drive_0016_sync/",
-    "05": "2011_09_30/2011_09_30_drive_0018_sync/",
-    "06": "2011_09_30/2011_09_30_drive_0020_sync/",
-    "07": "2011_09_30/2011_09_30_drive_0027_sync/",
-    "08": "2011_09_30/2011_09_30_drive_0028_sync/",
-    "09": "2011_09_30/2011_09_30_drive_0033_sync/",
-    "10": "2011_09_30/2011_09_30_drive_0034_sync/",
+    "01": "2011_09_26/2011_09_26_drive_0001_sync/",
+    "05": "2011_09_26/2011_09_26_drive_0005_sync/",
+    "09": "2011_09_26/2011_09_26_drive_0009_sync/",
+    "59": "2011_09_26/2011_09_26_drive_0059_sync/",
+    "93": "2011_09_26/2011_09_26_drive_0093_sync/",
 }
 
 
@@ -110,19 +105,13 @@ class KITTIRawDataset:
     @staticmethod
     def get_benchmark_indices(sequence_id: str):
         _raw_to_benchmark_indices = {
-            "00": [0, 4540],
-            "01": [0, 1100],
-            "02": [0, 4660],
-            "04": [0, 270],
-            "05": [0, 2760],
-            "06": [0, 1100],
-            "07": [0, 1100],
-            "08": [1100, 5170],
-            "09": [0, 1590],
-            "10": [0, 1200],
+            "01": [0, 107],
+            "05": [0, 153],
+            "09": [0, 442],
+            "59": [0, 372],
+            "93": [0, 432],
         }
         return _raw_to_benchmark_indices[sequence_id]
-
     ### FROM THIS POINT EVERYTHING IS COPY PASTED FROM PYKITTI
 
     @staticmethod
